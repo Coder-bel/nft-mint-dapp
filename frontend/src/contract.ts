@@ -1,0 +1,1 @@
+export const CONTRACT_ADDRESS = '0xd4D052C61171c38cFdfB082BC72FBcaA3a69bD1e' as const

@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+*.local
+node_modules/
+contracts/lib/
+contracts/cache/
+contracts/out/
+contracts/broadcast/
+frontend/dist/
+notes.txt
