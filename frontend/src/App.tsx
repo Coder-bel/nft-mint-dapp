@@ -91,8 +91,7 @@ export default function App() {
     <div className="container">
       <header className="header">
         <div className="brand">
-          <div className="brand-logo">◆</div>
-          Beloved NFT <span className="badge">Sepolia</span>
+          CDBL NFT <span className="badge">Sepolia</span>
         </div>
         <ConnectButton showBalance={false} />
       </header>
