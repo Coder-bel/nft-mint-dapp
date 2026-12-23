@@ -89,24 +89,46 @@ export default function Gallery({ refreshKey }: { refreshKey: boolean }) {
   if (!address) return null
 
   return (
-    <div style={{ marginTop: 40 }}>
-      <h2>My NFTs</h2>
-      {mine.length === 0 && <p>No NFTs found for this wallet yet.</p>}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: 16 }}>
+    <>
+      <div className="section-title">
+        <h2>My NFTs</h2>
+        <span>{mine.length} minted</span>
+      </div>
+
+      {mine.length === 0 && <div className="empty">No NFTs yet. Mint your first one above.</div>}
+
+      <div className="grid">
+        {mine.length > 0 && items.length === 0 &&
+          mine.map((id) => (
+            <div key={String(id)} className="nft skeleton">
+              <div className="nft-img">Loading...</div>
+              <div className="nft-body"><strong>Token #{String(id)}</strong></div>
+            </div>
+          ))}
+
         {items.map((item) => (
-          <div key={String(item.id)} style={{ border: '1px solid #444', borderRadius: 8, padding: 8 }}>
-            {item.meta?.image ? (
-              <img src={toHttp(item.meta.image)} alt={item.meta.name} style={{ width: '100%', borderRadius: 6 }} />
-            ) : (
-              <p style={{ fontSize: 12 }}>
-                {item.failed ? 'Metadata unavailable' : 'Loading...'}
-              </p>
-            )}
-            <strong>{item.meta?.name ?? `Token #${item.id}`}</strong>
-            {item.meta?.description && <p style={{ fontSize: 12, margin: '4px 0 0' }}>{item.meta.description}</p>}
-          </div>
+          <a
+            key={String(item.id)}
+            className="nft"
+            href={`https://sepolia.etherscan.io/nft/${CONTRACT_ADDRESS}/${item.id}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <div className="nft-img">
+              <span className="nft-id">#{String(item.id)}</span>
+              {item.meta?.image ? (
+                <img src={toHttp(item.meta.image)} alt={item.meta.name ?? 'NFT'} />
+              ) : (
+                <span>{item.failed ? 'Metadata unavailable' : 'Loading...'}</span>
+              )}
+            </div>
+            <div className="nft-body">
+              <strong>{item.meta?.name ?? `Token #${item.id}`}</strong>
+              {item.meta?.description && <p>{item.meta.description}</p>}
+            </div>
+          </a>
         ))}
       </div>
-    </div>
+    </>
   )
 }
