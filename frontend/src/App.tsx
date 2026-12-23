@@ -1,3 +1,4 @@
+import Gallery from './Gallery'
 import { useState } from 'react'
 import { ConnectButton } from '@rainbow-me/rainbowkit'
 import {
@@ -99,6 +100,7 @@ export default function App() {
           {isSuccess && <p>NFT Have Been Minted Successfully!</p>}
           {uploadError && <p style={{ color: 'tomato' }}>Upload error: {uploadError}</p>}
           {error && <p style={{ color: 'tomato' }}>Error: {error.message.slice(0, 200)}</p>}
+          <Gallery refreshKey={isSuccess} />
         </>
       )}
     </div>
